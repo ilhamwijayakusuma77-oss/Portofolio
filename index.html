@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilham Wijaya Kusuma | Portfolio Teknik Mesin</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme:{extend:{colors:{primary:'#1e88e5'}}}
+}
+</script>
+
+<!-- AOS & Swiper -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 dark:text-gray-100 transition duration-300">
+
+<!-- ================= DARK MODE ================= -->
+<button id="darkBtn" onclick="toggleDark()" 
+class="fixed bottom-6 right-6 glass p-3 rounded-full shadow-xl z-50 text-xl">🌙</button>
+
+<audio id="toggleSound"><source src="click.mp3" type="audio/mpeg"></audio>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="glass fixed w-full backdrop-blur-xl shadow z-50 border-b border-white/10 dark:border-gray-700/30">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center font-medium">
+  <span class="font-bold text-primary text-2xl">ILHAM.</span>
+  <div class="hidden md:flex space-x-6">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">Tentang</a>
+    <a href="#projects" class="nav-link">Project</a>
+    <a href="#sertifikat" class="nav-link">Sertifikat</a>
+    <a href="#experience" class="nav-link">Pengalaman</a>
+    <a href="#contact" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-blue-700">Kontak</a>
+  </div>
+  <button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="min-h-screen flex items-center pt-28 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+<div class="container mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+  <div data-aos="fade-right">
+    <h2 class="text-primary font-semibold text-lg">Mahasiswa Teknik Mesin</h2>
+    <h1 class="text-5xl font-bold leading-tight mb-4">Ilham Wijaya Kusuma</h1>
+    <p class="text-gray-300 mb-6"> Saya adalah mahasiswa Teknik Mesin yang memiliki ketertarikan kuat pada desain mekanik, manufaktur, dan analisis struktur. Bagi saya, teknik bukan hanya soal menghitung — tapi bagaimana angka berubah menjadi sistem yang bekerja nyata. Saya senang belajar hal baru, bereksperimen, dan mengubah ide menjadi bentuk yang dapat diuji..</p>
+
+    <div class="flex gap-4">
+      <a href="CV_Ilham_Wijaya_Kusuma_Premium.pdf" download
+  class="bg-white text-slate-900 px-6 py-3 rounded-lg font-bold shadow hover:bg-blue-100">
+📄 Download CV
+</a>
+
+    </div>
+  </div>
+
+  <div data-aos="zoom-in" class="flex justify-center">
+    <img src="ilham.jpg" class="profile-premium">
+  </div>
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section">
+<div class="container mx-auto px-6 max-w-4xl text-center">
+  <h2 class="title">Tentang Saya</h2>
+  <p class="desc">Saya mahasiswa Teknik Mesin Universitas Muria Kudus yang aktif dalam bidang desain manufaktur, proyek workshop, perawatan mesin industri Protos, dan optimasi performa mekanikal.</p>
+</div>
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="section bg-gray-100 dark:bg-gray-800 text-center">
+<h2 class="title mb-10">Project</h2>
+
+<div class="grid md:grid-cols-3 gap-8 container mx-auto px-6">
+
+<div class="card" onclick="openModal(1)">
+  <img src="press.jpg" class="card-img">
+  <h3 class="card-title">Alat Press Manual</h3>
+  <p class="card-text">Rancang bangun alat workshop berbasis mekanik.</p>
+</div>
+
+<div class="card" onclick="openModal(2)">
+  <img src="solardryer.jpg" class="card-img">
+  <h3 class="card-title">Solar Dryer</h3>
+  <p class="card-text">Pengering tenaga surya efisien.</p>
+</div>
+
+<div class="card" onclick="openModal(3)">
+  <img src="maintenance.jpg" class="card-img">
+  <h3 class="card-title">Maintenance Mesin</h3>
+  <p class="card-text">Analisis kerusakan & peningkatan performa.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- ================= MODAL POPUP PROJECT ================= -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <span onclick="closeModal()" class="modal-close">✖</span>
+    <h2 id="modalTitle" class="text-xl font-bold mb-3"></h2>
+
+    <div class="swiper mySwiper mb-4">
+      <div id="modalImages" class="swiper-wrapper"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <p id="modalDesc" class="text-sm opacity-80"></p>
+  </div>
+</div>
+
+
+<!-- ================= SERTIFIKAT ================= -->
+<section id="sertifikat" class="section text-center">
+<h2 class="title mb-10">Sertifikat</h2>
+
+<div class="grid md:grid-cols-3 gap-8 container mx-auto px-6">
+  <div class="glass-card">
+    <h3 class="font-bold">SolidWorks Fundamental</h3>
+    <p class="text-sm opacity-80">Dasar pemodelan 3D & desain engineering.</p>
+  </div>
+
+  <div class="glass-card">
+    <h3 class="font-bold">K3 & Keselamatan Kerja</h3>
+    <p class="text-sm opacity-80">Standar keselamatan industri workshop.</p>
+  </div>
+
+  <div class="glass-card">
+    <h3 class="font-bold">Maintenance Mesin Industri</h3>
+    <p class="text-sm opacity-80">Penerapan maintenance mesin Protos.</p>
+  </div>
+</div>
+</section>
+
+
+
+<!-- ================= PENGALAMAN ================= -->
+<section id="experience" class="section bg-gray-100 dark:bg-gray-800">
+<h2 class="title text-center mb-10">Pengalaman Kerja</h2>
+
+<div class="timeline-premium container mx-auto px-6">
+  <div><span>2024</span><h3>Maintenance Protos PT Djarum</h3><p>Analisis kerusakan picker roller & optimasi downtime.</p></div>
+  <div><span>2023</span><h3>Workshop Alat Press</h3><p>Desain, fabrikasi & pengujian alat press mekanik.</p></div>
+</div>
+</section>
+
+
+
+<!-- ================= CONTACT FORM > WHATSAPP ================= -->
+<section id="contact" class="section bg-gray-900 text-white text-center">
+<h2 class="title mb-6">Hubungi Saya</h2>
+
+<form id="waForm" class="space-y-4 max-w-md mx-auto">
+  <input type="text" id="name" placeholder="Nama" class="form-input" required>
+  <input type="text" id="subject" placeholder="Keperluan" class="form-input" required>
+  <textarea id="msg" placeholder="Pesan..." class="form-input h-28" required></textarea>
+  <button type="submit" class="btn-primary w-full">Kirim ke WhatsApp</button>
+</form>
+
+<p class="mt-4 opacity-70 text-sm">Atau chat langsung: <br> <b>0819-4438-8903</b></p>
+</section>
+
+
+<footer class="footer">© 2025 Ilham Wijaya Kusuma | UMK</footer>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
